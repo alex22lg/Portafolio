@@ -1,0 +1,207 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.42s ease-in, transform 0.42s ease-in;
+}
+
+.out {
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent, transparent 3px,
+    rgba(0,0,0,0.28) 3px, rgba(0,0,0,0.28) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.corner {
+  position: fixed;
+  z-index: 2;
+  opacity: 0;
+  animation: corner-in 0.5s ease-out 1.6s both;
+}
+.cornerTl { top: 20px; left: 20px; }
+.cornerBr { bottom: 20px; right: 20px; transform: rotate(180deg); }
+
+@keyframes corner-in {
+  from { opacity: 0; transform: scale(0.4); }
+  to   { opacity: 0.28; transform: scale(1); }
+}
+.cornerBr {
+  animation: corner-in-br 0.5s ease-out 1.8s both;
+}
+@keyframes corner-in-br {
+  from { opacity: 0; transform: rotate(180deg) scale(0.4); }
+  to   { opacity: 0.28; transform: rotate(180deg) scale(1); }
+}
+
+.scene {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 0 24px;
+}
+
+.logoWrap {
+  position: relative;
+  width: clamp(280px, 64vw, 620px);
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: #FF0000;
+  pointer-events: none;
+  opacity: 0;
+  animation: circle-pop 1s ease-out both;
+}
+.circleA {
+  width: 80px; height: 80px;
+  right: -40px; top: -30px;
+  animation-delay: 1.0s;
+}
+.circleB {
+  width: 40px; height: 40px;
+  left: -15px; bottom: -20px;
+  animation-delay: 1.2s;
+}
+@keyframes circle-pop {
+  0%   { opacity: 0; transform: scale(.3); }
+  60%  { opacity: .14; transform: scale(1.08); }
+  100% { opacity: .08; transform: scale(1); }
+}
+
+.line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: rgba(255,0,0,.32);
+  transform: scaleX(0);
+  animation: line-in 0.55s ease-out both;
+}
+.lineTop    { top: -10px;    animation-delay: 1.3s; }
+.lineBottom { bottom: -10px; animation-delay: 1.45s; }
+@keyframes line-in {
+  from { transform: scaleX(0); opacity: 0; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+
+.bar {
+  position: absolute;
+  left: 0; right: 0;
+  pointer-events: none;
+  z-index: 4;
+  animation: bar-sweep 1.35s cubic-bezier(.4,0,.2,1) both;
+}
+.barRed  { top: 20%;  height: 3px; background: #FF0000; opacity: .7;  animation-delay: 0.55s; }
+.barBlue { top: 65%;  height: 2px; background: #0000FF; opacity: .55; animation-delay: 0.7s; }
+
+@keyframes bar-sweep {
+  0%   { transform: translateX(-100%); opacity: 1; }
+  60%  { transform: translateX(0);     opacity: 1; }
+  100% { transform: translateX(110%);  opacity: 0; }
+}
+
+.logo {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 2;
+  filter: url(#boje-idle);
+  animation: logo-glitch 6.5s ease-in-out 2.4s infinite;
+}
+
+@keyframes logo-glitch {
+  0%,  7%, 9%, 17%, 19%, 100% {
+    filter: url(#boje-idle);
+    transform: translate(0, 0);
+  }
+  8%  {
+    filter: url(#boje-glitch-r);
+    transform: translate(-3px, 0);
+  }
+  18% {
+    filter: url(#boje-glitch-b);
+    transform: translate(3px, 0);
+  }
+}
+
+.wipe {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  z-index: 3;
+  transform-origin: left center;
+  animation: wipe-out 1.35s cubic-bezier(.77,0,.18,1) 0.35s both;
+}
+
+@keyframes wipe-out {
+  0%   { transform: scaleX(1);   transform-origin: left center; }
+  99%  { transform: scaleX(.001);transform-origin: right center; }
+  100% { transform: scaleX(0);   transform-origin: right center; display: none; }
+}
+
+.subtitle {
+  font-family: Arial, sans-serif;
+  font-size: clamp(.68rem, 2vw, .82rem);
+  color: rgba(255,255,255,.32);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fade-up .55s ease-out 1.5s both;
+}
+
+.progressTrack {
+  width: clamp(280px, 64vw, 620px);
+  height: 3px;
+  background: rgba(255,0,0,.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.progressFill {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  background: #FF0000;
+  box-shadow: 0 0 10px #FF0000, 0 0 3px #FF0000;
+  animation: progress-run 2.2s cubic-bezier(.4,0,.2,1) .18s both;
+}
+
+@keyframes progress-run {
+  0%   { width: 0%;   opacity: 1; }
+  85%  { width: 100%; opacity: 1; }
+  100% { width: 100%; opacity: 0; }
+}
+
+.loadingText {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(.95rem, 2.5vw, 1.2rem);
+  color: #FF0000;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fade-up .5s ease-out 1.2s both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+

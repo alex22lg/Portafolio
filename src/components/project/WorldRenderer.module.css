@@ -1,0 +1,280 @@
+.world {
+  background: var(--bg);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  border: 2px solid var(--accent);
+  box-shadow: 5px 5px 0 var(--accent);
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,0.18) 3px,
+    rgba(0,0,0,0.18) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  padding: 2rem 2rem 1.5rem;
+  border-bottom: 2px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heroTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.universeBadge {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+}
+
+.glitchTitle {
+  font-family: Impact, "Arial Black", sans-serif !important;
+  font-size: clamp(2.8rem, 9vw, 5.5rem) !important;
+  font-weight: 900 !important;
+  color: var(--accent) !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 0.92 !important;
+  margin: 0 !important;
+  position: relative;
+}
+
+.heroSub {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.06em;
+  max-width: 460px;
+  line-height: 1.6;
+}
+
+.tagline {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-left: 3px solid var(--accent);
+  padding-left: 0.7rem;
+  margin: 0.2rem 0 0;
+}
+
+.statsRow {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  padding: 1.1rem 2rem;
+  border-bottom: 1px solid rgba(255,0,0,0.2);
+  gap: 0;
+}
+
+.statBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.4rem 1.2rem;
+  border: 2px solid var(--accent);
+  gap: 2px;
+}
+
+.statBadge + .statBadge {
+  border-left: none;
+}
+
+.statNum {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 1.55rem;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.statLabel {
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.section {
+  position: relative;
+  z-index: 2;
+  padding: 1.3rem 2rem;
+  border-bottom: 1px solid rgba(255,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.sectionLabel {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 0.6rem;
+  color: var(--accent);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.bodyText {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.7);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  padding: 0.22rem 0.65rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.chipAccent {
+  padding: 0.22rem 0.65rem;
+  border: 1px solid var(--accent);
+  font-size: 0.72rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.tagPill {
+  padding: 0.2rem 0.55rem;
+  background: rgba(255,0,0,0.08);
+  border: 1px solid rgba(255,0,0,0.25);
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.06em;
+}
+
+.tiktokWrap {
+  min-height: 180px;
+}
+
+.tiktokSkeleton {
+  height: 180px;
+  border: 1px solid rgba(255,0,0,0.2);
+  background: rgba(255,0,0,0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Impact, sans-serif;
+  font-size: 0.82rem;
+  color: rgba(255,0,0,0.35);
+  letter-spacing: 0.1em;
+}
+
+.socialList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.socialRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(255,0,0,0.25);
+  background: rgba(255,0,0,0.04);
+  text-decoration: none;
+  transition: border-color 0.18s, background 0.18s;
+}
+
+.socialRow:hover {
+  border-color: var(--accent);
+  background: rgba(255,0,0,0.1);
+}
+
+.socialIcon {
+  color: var(--accent);
+  font-size: 1.2rem;
+  width: 22px;
+  text-align: center;
+}
+
+.socialInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.socialPlatform {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 0.88rem;
+  color: #fff;
+  letter-spacing: 0.08em;
+}
+
+.socialHandle {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.socialFollowers {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.footer {
+  position: relative;
+  z-index: 2;
+  padding: 0.9rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.authors {
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.palette {
+  display: flex;
+  gap: 5px;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+@media (max-width: 600px) {
+  .hero     { padding: 1.5rem 1.2rem 1rem; }
+  .section  { padding: 1rem 1.2rem; }
+  .statsRow { padding: 0.9rem 1.2rem; }
+  .footer   { padding: 0.8rem 1.2rem; }
+}
+

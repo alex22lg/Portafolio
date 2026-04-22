@@ -1,0 +1,97 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  opacity: 1;
+  transform: scale(1.03);
+  transition: opacity 0.32s ease-in, transform 0.32s ease-in;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.out {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,0.22) 3px,
+    rgba(0,0,0,0.22) 4px
+  );
+  pointer-events: none;
+}
+
+.title {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(2.8rem, 10vw, 6rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+}
+
+.sub {
+  font-family: Arial, sans-serif;
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.barRed {
+  position: absolute;
+  top: 28%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0.6;
+  animation: barSwipe 0.42s ease forwards;
+}
+
+.barBlue {
+  position: absolute;
+  top: 65%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #0000FF;
+  opacity: 0.4;
+  animation: barSwipeRev 0.38s 0.04s ease forwards;
+}
+
+@keyframes barSwipe {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+
+@keyframes barSwipeRev {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(-100%); }
+}
+
+.progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  transition: width 0.4s ease-out;
+}
+
+.progressFull {
+  width: 100%;
+}
